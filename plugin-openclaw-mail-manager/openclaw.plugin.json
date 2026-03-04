@@ -1,0 +1,62 @@
+{
+  "id": "mailmanager",
+  "name": "Mail Manager",
+  "description": "AI mailbox operations assistant with insights and safe bulk actions.",
+  "version": "0.1.0",
+  "skills": ["../skills/email-manager"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiBaseUrl": {
+        "type": "string",
+        "format": "uri"
+      },
+      "apiToken": {
+        "type": "string",
+        "minLength": 1
+      },
+      "defaultAccountId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 120000,
+        "default": 15000
+      },
+      "contractVersion": {
+        "type": "string",
+        "default": "1.0.0"
+      },
+      "allowDestructiveTools": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": ["apiBaseUrl", "defaultAccountId"]
+  },
+  "uiHints": {
+    "apiBaseUrl": {
+      "label": "Mail API Base URL",
+      "placeholder": "http://localhost:8000"
+    },
+    "apiToken": {
+      "label": "Mail API Token",
+      "sensitive": true
+    },
+    "defaultAccountId": {
+      "label": "Default Account ID"
+    },
+    "timeoutMs": {
+      "label": "HTTP Timeout (ms)"
+    },
+    "contractVersion": {
+      "label": "Contract Version"
+    },
+    "allowDestructiveTools": {
+      "label": "Enable Destructive Tools"
+    }
+  }
+}
