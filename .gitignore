@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual env
+api/.venv/
+
+# Node
+plugin-openclaw-mail-manager/node_modules/
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
