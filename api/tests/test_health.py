@@ -11,4 +11,5 @@ def test_healthcheck() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
-    assert payload["contract_version"] == "1.0.0"
+    assert payload["contract_version"] == "1.2.0"
+    assert isinstance(payload["gws_available"], bool)
