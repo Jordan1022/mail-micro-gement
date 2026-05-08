@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
 
-from app.core.config import settings
+from app.adapters.gws_cli import GwsCliError
+from app.core.contracts import ensure_contract_version
 from app.schemas.contracts import (
     BulkExecuteRequest,
     BulkExecuteResponse,
@@ -14,17 +15,19 @@ router = APIRouter(prefix="/bulk")
 
 @router.post("/preview", response_model=BulkPreviewResponse)
 def bulk_preview(request: BulkPreviewRequest) -> BulkPreviewResponse:
-    return preview_bulk_operation(request=request)
+    ensure_contract_version(request.skill_contract_version)
+    try:
+        return preview_bulk_operation(request=request)
+    except GwsCliError as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc)) from exc
 
 
 @router.post("/execute", response_model=BulkExecuteResponse)
 def bulk_execute(request: BulkExecuteRequest) -> BulkExecuteResponse:
-    if request.skill_contract_version != settings.contract_version:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail=(
-                "Contract version mismatch. "
-                f"client={request.skill_contract_version}, server={settings.contract_version}"
-            ),
-        )
-    return execute_bulk_operation(request=request)
+    ensure_contract_version(request.skill_contract_version)
+    try:
+        return execute_bulk_operation(request=request)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except GwsCliError as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc)) from exc

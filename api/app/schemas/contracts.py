@@ -19,6 +19,7 @@ class MailFilter(BaseModel):
     older_than_days: int | None = Field(default=None, ge=1)
     folder: str | None = None
     category: str | None = None
+    raw_query: str | None = None
 
 
 class PreviewSampleItem(BaseModel):
@@ -52,7 +53,11 @@ class BulkPreviewResponse(BaseModel):
     skill_contract_version: str
     account_id: str
     operation: OperationType
+    preview_operation_id: str
+    confirmation_token_hint: str
     estimated_count: int = Field(ge=0)
+    previewed_count: int = Field(ge=0)
+    has_more: bool
     estimated_bytes: int = Field(ge=0)
     safety_checks: list[str]
     sample: list[PreviewSampleItem]
@@ -64,6 +69,7 @@ class BulkExecuteRequest(BaseModel):
     skill_contract_version: str
     preview_operation_id: str
     confirmation_token: str
+    idempotency_key: str = Field(min_length=1)
 
 
 class BulkExecuteResponse(BaseModel):

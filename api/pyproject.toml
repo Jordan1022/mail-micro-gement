@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mail-manager-api"
-version = "0.1.0"
-description = "FastAPI backend for OpenClaw Mail Manager"
+version = "0.2.0"
+description = "FastAPI backend for OpenClaw Mail Manager (gws-powered)"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.116.0,<1.0.0",
