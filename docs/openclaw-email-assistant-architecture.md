@@ -8,7 +8,7 @@ Build an OpenClaw skill/plugin/tool that acts as an AI email operations assistan
 
 ## 2) Scope (MVP)
 ### In scope
-- Gmail first (OAuth + Gmail API).
+- Gmail first (OAuth via `gws` CLI).
 - Mailbox analytics:
   - Inbox fullness/usage and threshold alerts (60%+, 80%+, 95%+).
   - Unread trend, stale thread count, high-volume senders, newsletter/promotional load.
@@ -42,7 +42,7 @@ OpenClaw Skill/Plugin Layer
         |
         v
 Orchestrator API (FastAPI)
-  |- Provider Adapter Layer (Gmail first, Outlook later)
+  |- Provider Adapter Layer (Gmail via gws CLI, Outlook later)
   |- Mail Sync + Indexer (incremental sync)
   |- Insights Engine (rules + optional ML classifiers)
   |- Action Planner (preview + risk checks)
@@ -71,17 +71,18 @@ Expected behavior:
 - Require confirmation token for destructive operations.
 
 ### B) Provider Adapter Interface
-Create a provider-agnostic interface:
+Create a provider-agnostic interface. Current implementation executes Gmail operations through `gws`:
 - `list_messages(filter, page_token)`
 - `get_message(id)`
 - `batch_modify(ids, labels, remove_labels)`
-- `batch_delete(ids)`
+- `trash_messages(ids)` for beta delete actions
+- `batch_delete(ids)` reserved for a future permanently-delete capability
 - `create_folder_or_label(name)`
 - `get_quota_usage()`
 - `watch_or_poll_changes(cursor)`
 
 Implementations:
-- `gmail_adapter`
+- `gmail_adapter` (`gws gmail users ...` command execution)
 - `outlook_adapter` (phase 2)
 
 Compatibility requirements for adapters:
@@ -155,6 +156,7 @@ Suggested tables:
 
 Runtime decisions:
 - Backend stack is FastAPI (Python) for API and orchestration services.
+- Gmail execution runtime uses `gws` CLI with JSON output (`--format json`).
 - OpenClaw integration uses plugin extensions + skill folder with manifest-driven config validation.
 - See `docs/openclaw-runtime-contract.md` for concrete plugin/manifest/command contract choices.
 

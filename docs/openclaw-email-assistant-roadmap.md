@@ -3,7 +3,7 @@
 ## Milestone 1: Foundation (Week 1)
 - Define service layout (`api`, `workers`, `dashboard`, `shared`).
 - Add configuration and secret management.
-- Implement OAuth flow (Gmail first).
+- Implement `gws`-based auth/runtime integration (Gmail first).
 - Create provider adapter interface + Gmail adapter stub.
 - Create database schema migrations.
 - Define contract versioning and deprecation policy (`/v1`, payload schemas, compatibility window).
@@ -15,7 +15,7 @@ Exit criteria:
 - Compatibility policy is documented and enforced in CI checks.
 
 ## Milestone 2: Mail Sync + Insights (Weeks 2-3)
-- Implement initial mailbox backfill and incremental sync.
+- Implement initial mailbox backfill and incremental sync via `gws`.
 - Persist normalized message metadata.
 - Build core analytics jobs:
   - usage/fullness %
@@ -36,6 +36,8 @@ Exit criteria:
   - confirmation token
   - idempotency keys
   - audit logs
+- Store preview message IDs durably so execution matches what the user reviewed.
+- Keep beta deletes recoverable by moving messages to Trash instead of permanent deletion.
 - Add folder/label create and message move operations.
 - Add backward-compatible schema evolution checks for bulk operation payloads.
 
