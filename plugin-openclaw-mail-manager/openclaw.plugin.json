@@ -2,7 +2,7 @@
   "id": "mailmanager",
   "name": "Mail Manager",
   "description": "AI mailbox operations assistant with insights and safe bulk actions.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "skills": ["../skills/email-manager"],
   "configSchema": {
     "type": "object",
@@ -28,7 +28,7 @@
       },
       "contractVersion": {
         "type": "string",
-        "default": "1.0.0"
+        "default": "1.2.0"
       },
       "allowDestructiveTools": {
         "type": "boolean",

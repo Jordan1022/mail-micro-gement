@@ -22,7 +22,7 @@ type MailConfig = {
 };
 
 const DEFAULT_TIMEOUT_MS = 15000;
-const DEFAULT_CONTRACT_VERSION = "1.0.0";
+const DEFAULT_CONTRACT_VERSION = "1.2.0";
 
 function readConfig(api: PluginApi): MailConfig {
   const cfg = (api.config ?? {}) as MailConfig;
@@ -102,6 +102,21 @@ export default function register(api: PluginApi): void {
   });
 
   api.registerTool({
+    name: "mail_runtime_status",
+    description: "Check Mail Manager API readiness before running mailbox actions.",
+    parameters: {
+      type: "object",
+      additionalProperties: false,
+      properties: {},
+      required: [],
+    },
+    async execute() {
+      const payload = await callApi(api, "/v1/readiness", "GET");
+      return textResult("mail_runtime_status", payload);
+    },
+  });
+
+  api.registerTool({
     name: "mail_insights",
     description: "Fetch current mailbox insight metrics for an account.",
     parameters: {
@@ -170,6 +185,7 @@ export default function register(api: PluginApi): void {
         properties: {
           preview_operation_id: { type: "string" },
           confirmation_token: { type: "string" },
+          idempotency_key: { type: "string" },
         },
         required: ["preview_operation_id", "confirmation_token"],
       },
@@ -183,6 +199,7 @@ export default function register(api: PluginApi): void {
           skill_contract_version: cfg.contractVersion,
           preview_operation_id: params.preview_operation_id,
           confirmation_token: params.confirmation_token,
+          idempotency_key: (params.idempotency_key as string) || _id,
         });
         return textResult("mail_bulk_execute", payload);
       },
